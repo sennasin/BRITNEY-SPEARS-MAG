@@ -26,20 +26,22 @@ function openPage(n) {
   currentPage = n;
   document.getElementById("cover").hidden = true;
   document.getElementById("magazine").hidden = false;
-  showPage();
-}
-
-function showPage() {
+ function showPage() {
   const stops = cities.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
   document.getElementById("spread").innerHTML = stops.map(c => `
     <div class="stop" data-era="${c.era}">
-      <h2>${c.name}!</h2>
-      <p class="date">${c.date}</p>
-      <p class="venue">${c.venue}</p>
+      <div class="head">
+        <h2>${c.name}!</h2>
+        <p class="venue">${c.venue}</p>
+      </div>
+      <div class="oval">
+        <span class="era">${c.era} era</span>
+        <b>${c.date}</b>
+      </div>
+      <div class="stop-barcode" role="img" aria-label="Barcode reading ${c.era.toUpperCase()}!">${c.era.toUpperCase()}!</div>
     </div>
   `).join("");
 }
-
 function nextPage() {
   if ((currentPage + 1) * PAGE_SIZE < cities.length) { currentPage++; showPage(); }
 }

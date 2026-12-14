@@ -31,7 +31,11 @@ function openPage(n) {
 
 const pageImages = {
   "LAS VEGAS": "vegas.png",
-  "CHICAGO": "chicago.png"
+  "CHICAGO": "chicago.png",
+  "NEW YORK": "newyork.png",
+  "BOSTON": "boston.png",
+  "SAN FRANCISCO": "sanfrancisco.png",
+  "LOS ANGELES": "losangeles.png"
 };
 
 function showPage() {

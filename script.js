@@ -29,13 +29,28 @@ function openPage(n) {
   showPage();
 }
 
+const pageImages = {
+  "LAS VEGAS": "vegas.png",
+  "CHICAGO": "chicago.png"
+};
+
 function showPage() {
   const stops = cities.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE);
-  document.getElementById("spread").innerHTML = stops.map(c => `
+  document.getElementById("spread").innerHTML = stops.map(c => pageImages[c.name] ? `
+    <div class="stop has-image" data-era="${c.era}">
+      <img class="page-image" src="${pageImages[c.name]}" alt="${c.name}! ${c.venue}, ${c.date}">
+    </div>
+  ` : `
     <div class="stop" data-era="${c.era}">
-      <h2>${c.name}!</h2>
-      <p class="date">${c.date}</p>
-      <p class="venue">${c.venue}</p>
+      <div class="head">
+        <h2>${c.name}!</h2>
+        <p class="venue">${c.venue}</p>
+      </div>
+      <div class="oval">
+        <span class="era">${c.era} era</span>
+        <b>${c.date}</b>
+      </div>
+      <div class="stop-barcode" role="img" aria-label="Barcode reading ${c.era.toUpperCase()}!">${c.era.toUpperCase()}!</div>
     </div>
   `).join("");
 }
